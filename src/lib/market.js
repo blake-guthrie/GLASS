@@ -21,6 +21,11 @@ function pickBestPair(pairs, mint) {
 
 export function normalisePair(p) {
   if (!p) return null;
+  const priceUsd = p.priceUsd ? Number(p.priceUsd) : null;
+  const fdvUsd = p.fdv ?? p.marketCap ?? null;
+  const calcMarketCapUsd = priceUsd != null ? priceUsd * PUMP_TOTAL_SUPPLY : null;
+  const marketCapUsd = p.marketCap ?? p.fdv ?? calcMarketCapUsd;
+
   return {
     pairAddress: p.pairAddress,
     dexId: p.dexId,
@@ -28,10 +33,10 @@ export function normalisePair(p) {
     mint: p.baseToken?.address,
     name: p.baseToken?.name,
     symbol: p.baseToken?.symbol,
-    priceUsd: p.priceUsd ? Number(p.priceUsd) : null,
+    priceUsd,
     priceNative: p.priceNative ? Number(p.priceNative) : null,
-    marketCapUsd: p.marketCap ?? p.fdv ?? null,
-    fdvUsd: p.fdv ?? null,
+    marketCapUsd,
+    fdvUsd,
     liquidityUsd: p.liquidity?.usd ?? null,
     volume24h: p.volume?.h24 ?? null,
     pairCreatedAt: p.pairCreatedAt ?? null,
